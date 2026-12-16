@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "title": "Phishing kit bypasses MFA with reverse-proxy technique",
+    "summary": "Attackers place a proxy between victim and login page to steal session cookies.",
+    "category": "phishing",
+    "categoryLabel": "Phishing",
+    "source": "Example Source",
+    "date": "2026-12-15"
+  },
+  {
+    "id": 2,
+    "title": "Critical flaw in VPN appliance exploited in the wild",
+    "summary": "A pre-authentication bug allows remote code execution; patches are available.",
+    "category": "vulnerabilities",
+    "categoryLabel": "Vulnerabilities",
+    "source": "Example Source",
+    "date": "2026-12-14"
+  },
+  {
+    "id": 3,
+    "title": "Ransomware group targets hypervisors with new Linux variant",
+    "summary": "The new strain encrypts many virtual machines at once on unprotected hosts.",
+    "category": "ransomware",
+    "categoryLabel": "Ransomware",
+    "source": "Example Source",
+    "date": "2026-12-13"
+  },
+  {
+    "id": 4,
+    "title": "Retailer exposes customer records through misconfigured cloud storage",
+    "summary": "A publicly accessible storage bucket contained names, addresses and order histories.",
+    "category": "data-breaches",
+    "categoryLabel": "Data Breaches",
+    "source": "Example Source",
+    "date": "2026-12-12"
+  },
+  {
+    "id": 5,
+    "title": "Banking trojan spreads through fake parcel tracking messages",
+    "summary": "Text messages lure victims into installing a malicious app that steals login data.",
+    "category": "malware",
+    "categoryLabel": "Malware",
+    "source": "Example Source",
+    "date": "2026-12-11"
+  },
+  {
+    "id": 6,
+    "title": "QR code phishing campaign targets company executives",
+    "summary": "Emails with QR codes lead to fake login pages and bypass classic link scanners.",
+    "category": "phishing",
+    "categoryLabel": "Phishing",
+    "source": "Example Source",
+    "date": "2026-12-10"
+  }
+]
