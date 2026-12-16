@@ -25,12 +25,67 @@
     </form>
   </header>
 
-  <main>
-    <p>Content coming soon...</p>
+    <main>
+    <h1>Latest cybersecurity news</h1>
+
+    <!-- Featured story -->
+    <section class="featured" aria-labelledby="featured-title">
+      <p class="label">Featured story</p>
+      <article>
+        <span class="badge">Malware</span>
+        <h2 id="featured-title">New loader malware abuses signed drivers to disable EDR</h2>
+        <p>Researchers describe a loader that uses vulnerable signed drivers to switch off
+           endpoint protection before dropping info-stealers.</p>
+        <p class="meta">Example Source · <time datetime="2026-12-16">Dec 16, 2026</time></p>
+        <a href="article.html">Read more →</a>
+      </article>
+    </section>
+
+    <!-- Category filter -->
+    <section id="categories" aria-labelledby="categories-title">
+      <h2 id="categories-title">Categories</h2>
+      <button type="button">All</button>
+      <button type="button">Malware</button>
+      <button type="button">Phishing</button>
+      <button type="button">Vulnerabilities</button>
+      <button type="button">Data Breaches</button>
+      <button type="button">Ransomware</button>
+    </section>
+
+    <!-- Article cards -->
+    <section aria-labelledby="latest-title">
+      <h2 id="latest-title">Latest articles</h2>
+
+      <article class="card">
+        <span class="badge">Phishing</span>
+        <h3><a href="article.html">Phishing kit bypasses MFA with reverse-proxy technique</a></h3>
+        <p>Attackers place a proxy between victim and login page to steal session cookies.</p>
+        <p class="meta">Example Source · <time datetime="2026-12-15">Dec 15, 2026</time></p>
+      </article>
+
+      <article class="card">
+        <span class="badge">Vulnerabilities</span>
+        <h3><a href="article.html">Critical flaw in VPN appliance exploited in the wild</a></h3>
+        <p>A pre-authentication bug allows remote code execution; patches are available.</p>
+        <p class="meta">Example Source · <time datetime="2026-12-14">Dec 14, 2026</time></p>
+      </article>
+
+      <article class="card">
+        <span class="badge">Ransomware</span>
+        <h3><a href="article.html">Ransomware group targets hypervisors with new Linux variant</a></h3>
+        <p>The new strain encrypts many virtual machines at once on unprotected hosts.</p>
+        <p class="meta">Example Source · <time datetime="2026-12-13">Dec 13, 2026</time></p>
+      </article>
+    </section>
   </main>
 
-  <footer>
+    <footer>
     <p>&copy; 2026 CyberNews – a training project by RaRun71</p>
+    <p>All articles shown are placeholders for training purposes.</p>
+    <p>Trusted sources:
+      <a href="https://thehackernews.com/" target="_blank" rel="noopener noreferrer">The Hacker News</a> ·
+      <a href="https://www.securityweek.com/" target="_blank" rel="noopener noreferrer">SecurityWeek</a>
+    </p>
   </footer>
 
 </body>
