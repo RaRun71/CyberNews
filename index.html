@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CyberNews – Cybersecurity news in one place</title>
     <link rel="stylesheet" href="css/style.css">
+      <script src="js/main.js" defer></script>
 </head>
 <body>
 
@@ -42,15 +43,15 @@
       </article>
     </section>
 
-    <!-- Category filter -->
+       <!-- Category filter -->
     <section id="categories" aria-labelledby="categories-title">
       <h2 id="categories-title">Categories</h2>
-      <button type="button" class="active">All</button>
-      <button type="button">Malware</button>
-      <button type="button">Phishing</button>
-      <button type="button">Vulnerabilities</button>
-      <button type="button">Data Breaches</button>
-      <button type="button">Ransomware</button>
+      <button type="button" class="active" data-filter="all">All</button>
+      <button type="button" data-filter="malware">Malware</button>
+      <button type="button" data-filter="phishing">Phishing</button>
+      <button type="button" data-filter="vulnerabilities">Vulnerabilities</button>
+      <button type="button" data-filter="data-breaches">Data Breaches</button>
+      <button type="button" data-filter="ransomware">Ransomware</button>
     </section>
 
     <!-- Article cards -->
@@ -80,6 +81,7 @@
         </article>
 
       </div>
+            <p id="no-results" class="meta" hidden>No articles found in this category.</p>
     </section>
   </main>
 
