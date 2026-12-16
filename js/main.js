@@ -1,37 +1,58 @@
 console.log("CyberNews JavaScript is running!");
 
-// ===== Category filter =====
-
-// 1. Find buttons, cards and the "no results" message
+// ===== 1. Find the elements on the page =====
 const filterButtons = document.querySelectorAll("#categories button");
 const cards = document.querySelectorAll(".card");
 const noResults = document.querySelector("#no-results");
+const searchInput = document.querySelector("#search");
+const searchForm = document.querySelector('form[role="search"]');
 
-// 2. Give every button a "click" listener
+// ===== 2. Remember the current state =====
+let currentFilter = "all";
+let searchTerm = "";
+
+// ===== 3. Show or hide cards based on filter AND search =====
+function updateCards() {
+  let visibleCount = 0;
+
+  cards.forEach(function (card) {
+    const matchesFilter = currentFilter === "all" || card.dataset.category === currentFilter;
+    const cardText = card.textContent.toLowerCase();
+    const matchesSearch = cardText.includes(searchTerm);
+
+    if (matchesFilter && matchesSearch) {
+      card.hidden = false;
+      visibleCount = visibleCount + 1;
+    } else {
+      card.hidden = true;
+    }
+  });
+
+  noResults.hidden = visibleCount > 0;
+  console.log("Filter:", currentFilter, "| Search:", searchTerm, "| Visible:", visibleCount);
+}
+
+// ===== 4. Category buttons =====
 filterButtons.forEach(function (button) {
   button.addEventListener("click", function () {
-    const selected = button.dataset.filter;
-    console.log("Filter selected:", selected);
+    currentFilter = button.dataset.filter;
 
-    // 3. Mark only the clicked button as active
     filterButtons.forEach(function (btn) {
       btn.classList.remove("active");
     });
     button.classList.add("active");
 
-    // 4. Show matching cards, hide the others – and count the visible ones
-    let visibleCount = 0;
-    cards.forEach(function (card) {
-      if (selected === "all" || card.dataset.category === selected) {
-        card.hidden = false;
-        visibleCount = visibleCount + 1;
-      } else {
-        card.hidden = true;
-      }
-    });
-
-    // 5. Show the message only if no card is visible
-    noResults.hidden = visibleCount > 0;
-    console.log("Visible cards:", visibleCount);
+    updateCards();
   });
+});
+
+// ===== 5. Live search while typing =====
+searchInput.addEventListener("input", function () {
+  searchTerm = searchInput.value.trim().toLowerCase();
+  updateCards();
+});
+
+// ===== 6. Do not reload the page when Enter is pressed =====
+searchForm.addEventListener("submit", function (event) {
+  event.preventDefault();
 });
