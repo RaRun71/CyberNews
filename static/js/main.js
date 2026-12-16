@@ -23,7 +23,7 @@ function createCard(article) {
 
   const heading = document.createElement("h3");
   const link = document.createElement("a");
-  link.href = "/article";
+    link.href = "/article/" + article.id;
   link.textContent = article.title;
   heading.append(link);
 

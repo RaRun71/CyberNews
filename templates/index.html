@@ -30,18 +30,19 @@
       <main>
     <h1>Latest cybersecurity news</h1>
 
-    <!-- Featured story -->
+       <!-- Featured story (rendered on the server by Flask/Jinja) -->
+    {% if featured %}
     <section class="featured" aria-labelledby="featured-title">
       <p class="label">Featured story</p>
-      <article data-category="malware">
-        <span class="badge">Malware</span>
-        <h2 id="featured-title">New loader malware abuses signed drivers to disable EDR</h2>
-        <p>Researchers describe a loader that uses vulnerable signed drivers to switch off
-           endpoint protection before dropping info-stealers.</p>
-        <p class="meta">Example Source · <time datetime="2026-12-16">Dec 16, 2026</time></p>
-        <a href="article.html">Read more →</a>
+      <article data-category="{{ featured.category }}">
+        <span class="badge">{{ featured.category_label }}</span>
+        <h2 id="featured-title">{{ featured.title }}</h2>
+        <p>{{ featured.summary }}</p>
+        <p class="meta">{{ featured.source }} · <time datetime="{{ featured.published_at }}">{{ featured.published_at }}</time></p>
+        <a href="{{ url_for('article', article_id=featured.id) }}">Read more →</a>
       </article>
     </section>
+    {% endif %}
 
        <!-- Category filter -->
     <section id="categories" aria-labelledby="categories-title">

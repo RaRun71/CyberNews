@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Phishing kit bypasses MFA – CyberNews</title>
+    <title>{{ article.title }} – CyberNews</title>
      <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
@@ -20,45 +20,23 @@
     </nav>
   </header>
 
-  <main>
+    <main>
     <nav aria-label="Breadcrumb">
-      <a href="index.html">Home</a> › <a href="index.html#categories">Phishing</a> › Article
+      <a href="{{ url_for('index') }}">Home</a> › {{ article.category_label }} › Article
     </nav>
 
-        <article data-category="phishing">
-    <header>
-        <span class="badge">Phishing</span>
-        <h1>Phishing kit bypasses MFA with reverse-proxy technique</h1>
-        <p class="meta">Example Source · <time datetime="2026-12-15">Dec 15, 2026</time></p>
+    <article data-category="{{ article.category }}">
+      <header>
+        <span class="badge">{{ article.category_label }}</span>
+        <h1>{{ article.title }}</h1>
+        <p class="meta">{{ article.source }} · <time datetime="{{ article.published_at }}">{{ article.published_at }}</time></p>
       </header>
 
-      <p><strong>Attackers place a proxy between victim and login page to steal session cookies.</strong></p>
-
-      <h2>How the attack works</h2>
-      <p>The victim opens a link to a fake login page. Behind the scenes, the phishing kit forwards
-         every input to the real website and passes the answers back. The victim sees the genuine
-         login flow, including the MFA prompt.</p>
-      <p>After a successful login, the real website issues a session cookie. The proxy intercepts
-         this cookie, and the attacker can use it to access the account without knowing the
-         password or the MFA code.</p>
-
-      <h2>How to protect yourself</h2>
-      <ul>
-        <li>Check the domain in the address bar before entering credentials.</li>
-        <li>Prefer phishing-resistant MFA such as passkeys or FIDO2 security keys.</li>
-        <li>Report suspicious login emails to your security team.</li>
-      </ul>
-
-      <p><a href="https://example.com/" target="_blank" rel="noopener noreferrer">Read original source</a></p>
+      <p><strong>{{ article.summary }}</strong></p>
+      <p>{{ article.content }}</p>
     </article>
 
-    <aside aria-labelledby="related-title">
-      <h2 id="related-title">Related articles</h2>
-      <ul>
-        <li><a href="{{ url_for('article') }}">Critical flaw in VPN appliance exploited in the wild</a></li>
-        <li><a href="{{ url_for('article') }}">Ransomware group targets hypervisors with new Linux variant</a></li>
-      </ul>
-    </aside>
+    <p><a href="{{ url_for('index') }}">← Back to all articles</a></p>
   </main>
 
   <footer>
