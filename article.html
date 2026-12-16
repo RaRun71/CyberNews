@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phishing kit bypasses MFA – CyberNews</title>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">CyberNews</a>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#categories">Categories</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <nav aria-label="Breadcrumb">
+      <a href="index.html">Home</a> › <a href="index.html#categories">Phishing</a> › Article
+    </nav>
+
+    <article>
+      <header>
+        <span class="badge">Phishing</span>
+        <h1>Phishing kit bypasses MFA with reverse-proxy technique</h1>
+        <p class="meta">Example Source · <time datetime="2026-12-15">Dec 15, 2026</time></p>
+      </header>
+
+      <p><strong>Attackers place a proxy between victim and login page to steal session cookies.</strong></p>
+
+      <h2>How the attack works</h2>
+      <p>The victim opens a link to a fake login page. Behind the scenes, the phishing kit forwards
+         every input to the real website and passes the answers back. The victim sees the genuine
+         login flow, including the MFA prompt.</p>
+      <p>After a successful login, the real website issues a session cookie. The proxy intercepts
+         this cookie, and the attacker can use it to access the account without knowing the
+         password or the MFA code.</p>
+
+      <h2>How to protect yourself</h2>
+      <ul>
+        <li>Check the domain in the address bar before entering credentials.</li>
+        <li>Prefer phishing-resistant MFA such as passkeys or FIDO2 security keys.</li>
+        <li>Report suspicious login emails to your security team.</li>
+      </ul>
+
+      <p><a href="https://example.com/" target="_blank" rel="noopener noreferrer">Read original source</a></p>
+    </article>
+
+    <aside aria-labelledby="related-title">
+      <h2 id="related-title">Related articles</h2>
+      <ul>
+        <li><a href="article.html">Critical flaw in VPN appliance exploited in the wild</a></li>
+        <li><a href="article.html">Ransomware group targets hypervisors with new Linux variant</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 CyberNews – a training project by RaRun71</p>
+    <p>All articles shown are placeholders for training purposes.</p>
+  </footer>
+
+</body>
+</html>
