@@ -47,7 +47,7 @@ function createCard(article) {
 // ===== 4. Load the articles from the JSON file =====
 async function loadArticles() {
   try {
-    const response = await fetch("/static/data/articles.json");
+      const response = await fetch("/api/articles");
     if (!response.ok) {
       throw new Error("HTTP status " + response.status);
     }
