@@ -230,3 +230,68 @@ main section {
 .card h3 a:hover {
   color: var(--accent);
 }
+
+/* ===== 10. Article page ===== */
+nav[aria-label="Breadcrumb"] {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+main > article {
+  max-width: 70ch;
+}
+
+main > article h1 {
+  font-size: 2.2rem;
+  margin: 0.75rem 0 0.5rem;
+}
+
+main > article a[target="_blank"] {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--accent-2);
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+
+main > aside {
+  margin-top: 3rem;
+  padding: 1.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+main > aside h2 {
+  margin-top: 0;
+  font-size: 1.2rem;
+}
+
+/* ===== 11. Mobile (screens up to 700px) ===== */
+@media (max-width: 700px) {
+  body > header {
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  body > header form {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  input[type="search"] {
+    width: 100%;
+  }
+
+  main {
+    padding: 1rem;
+  }
+
+  .featured h2,
+  main > article h1 {
+    font-size: 1.5rem;
+  }
+}
