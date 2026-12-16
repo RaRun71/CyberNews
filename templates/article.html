@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Phishing kit bypasses MFA – CyberNews</title>
-    <link rel="stylesheet" href="css/style.css">
+     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
 
@@ -55,8 +55,8 @@
     <aside aria-labelledby="related-title">
       <h2 id="related-title">Related articles</h2>
       <ul>
-        <li><a href="article.html">Critical flaw in VPN appliance exploited in the wild</a></li>
-        <li><a href="article.html">Ransomware group targets hypervisors with new Linux variant</a></li>
+        <li><a href="{{ url_for('article') }}">Critical flaw in VPN appliance exploited in the wild</a></li>
+        <li><a href="{{ url_for('article') }}">Ransomware group targets hypervisors with new Linux variant</a></li>
       </ul>
     </aside>
   </main>

@@ -23,7 +23,7 @@ function createCard(article) {
 
   const heading = document.createElement("h3");
   const link = document.createElement("a");
-  link.href = "article.html";
+  link.href = "/article";
   link.textContent = article.title;
   heading.append(link);
 
@@ -47,7 +47,7 @@ function createCard(article) {
 // ===== 4. Load the articles from the JSON file =====
 async function loadArticles() {
   try {
-    const response = await fetch("data/articles.json");
+    const response = await fetch("/static/data/articles.json");
     if (!response.ok) {
       throw new Error("HTTP status " + response.status);
     }
