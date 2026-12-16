@@ -52,5 +52,14 @@
     "categoryLabel": "Phishing",
     "source": "Example Source",
     "date": "2026-12-10"
+  },
+  {
+    "id": 7,
+    "title": "New loader malware abuses signed drivers to disable EDR",
+    "summary": "Researchers describe a loader that uses vulnerable signed drivers to switch off endpoint protection before dropping info-stealers.",
+    "category": "malware",
+    "categoryLabel": "Malware",
+    "source": "Example Source",
+    "date": "2026-12-16"
   }
 ]
