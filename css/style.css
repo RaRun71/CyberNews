@@ -110,3 +110,123 @@ body > footer {
   font-size: 0.9rem;
   text-align: center;
 }
+
+/* ===== 5. Sections, labels, meta ===== */
+main section {
+  margin-bottom: 3rem;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.label::before {
+  content: "// ";
+}
+
+.meta {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* ===== 6. Category badges ===== */
+.badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  color: var(--text-muted);
+}
+
+[data-category="malware"] .badge         { color: #f87171; }
+[data-category="phishing"] .badge        { color: #fbbf24; }
+[data-category="vulnerabilities"] .badge { color: #22d3ee; }
+[data-category="data-breaches"] .badge   { color: #f472b6; }
+[data-category="ransomware"] .badge      { color: #a78bfa; }
+
+/* ===== 7. Featured story ===== */
+.featured article {
+  background: linear-gradient(135deg, var(--bg-card), #0e2a33);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+}
+
+.featured h2 {
+  font-size: 2rem;
+  margin: 0.75rem 0;
+}
+
+.featured article > a {
+  display: inline-block;
+  background: var(--accent);
+  color: #04110a;
+  font-weight: bold;
+  text-decoration: none;
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--radius);
+}
+
+/* ===== 8. Category filter buttons ===== */
+#categories button {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.35rem 1rem;
+  margin: 0 0.4rem 0.5rem 0;
+  font-family: var(--font-mono);
+  cursor: pointer;
+}
+
+#categories button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+#categories button.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #04110a;
+}
+
+/* ===== 9. Article cards grid ===== */
+.article-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-2);
+}
+
+.card h3 {
+  font-size: 1.1rem;
+  margin: 0.75rem 0 0.5rem;
+}
+
+.card h3 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.card h3 a:hover {
+  color: var(--accent);
+}
