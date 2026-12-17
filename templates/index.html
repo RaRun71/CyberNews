@@ -1,36 +1,20 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CyberNews – Cybersecurity news in one place</title>
-     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% extends "base.html" %}
+
+{% block scripts %}
   <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
-</head>
-<body>
+{% endblock %}
 
-  <header>
-    <a href="{{ url_for('index') }}" class="logo">CyberNews</a>
-
-    <nav aria-label="Main navigation">
-      <ul>
-        <li><a href="{{ url_for('index') }}">Home</a></li>
-        <li><a href="#categories">Categories</a></li>
-        <li><a href="#">About</a></li>
-        <li><a href="#">Login</a></li>
-      </ul>
-    </nav>
-
+{% block search %}
     <form role="search">
-          <label for="search" class="visually-hidden">Search articles</label>
+      <label for="search" class="visually-hidden">Search articles</label>
       <input type="search" id="search" name="q" placeholder="Search threats...">
     </form>
-  </header>
+{% endblock %}
 
-      <main>
+{% block content %}
     <h1>Latest cybersecurity news</h1>
 
-       <!-- Featured story (rendered on the server by Flask/Jinja) -->
+    <!-- Featured story (rendered on the server by Flask/Jinja) -->
     {% if featured %}
     <section class="featured" aria-labelledby="featured-title">
       <p class="label">Featured story</p>
@@ -44,7 +28,7 @@
     </section>
     {% endif %}
 
-       <!-- Category filter -->
+    <!-- Category filter -->
     <section id="categories" aria-labelledby="categories-title">
       <h2 id="categories-title">Categories</h2>
       <button type="button" class="active" data-filter="all">All</button>
@@ -55,26 +39,12 @@
       <button type="button" data-filter="ransomware">Ransomware</button>
     </section>
 
-    <!-- Article cards -->
+    <!-- Article cards (built by JavaScript from /api/articles) -->
     <section aria-labelledby="latest-title">
       <h2 id="latest-title">Latest articles</h2>
-            <div class="article-grid">
+      <div class="article-grid">
         <p class="meta">Loading articles...</p>
       </div>
-
-      </div>
-                <p id="no-results" class="meta" hidden>No matching articles found.</p>
+      <p id="no-results" class="meta" hidden>No matching articles found.</p>
     </section>
-  </main>
-
-    <footer>
-    <p>&copy; 2026 CyberNews – a training project by RaRun71</p>
-    <p>All articles shown are placeholders for training purposes.</p>
-    <p>Trusted sources:
-      <a href="https://thehackernews.com/" target="_blank" rel="noopener noreferrer">The Hacker News</a> ·
-      <a href="https://www.securityweek.com/" target="_blank" rel="noopener noreferrer">SecurityWeek</a>
-    </p>
-  </footer>
-
-</body>
-</html>
+{% endblock %}

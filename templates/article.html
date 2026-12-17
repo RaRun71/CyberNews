@@ -1,26 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ article.title }} – CyberNews</title>
-     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
-<body>
+{% extends "base.html" %}
 
-  <header>
-    <a href="index.html" class="logo">CyberNews</a>
-    <nav aria-label="Main navigation">
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="index.html#categories">Categories</a></li>
-        <li><a href="#">About</a></li>
-        <li><a href="#">Login</a></li>
-      </ul>
-    </nav>
-  </header>
+{% block title %}{{ article.title }} – CyberNews{% endblock %}
 
-    <main>
+{% block content %}
     <nav aria-label="Breadcrumb">
       <a href="{{ url_for('index') }}">Home</a> › {{ article.category_label }} › Article
     </nav>
@@ -37,12 +19,4 @@
     </article>
 
     <p><a href="{{ url_for('index') }}">← Back to all articles</a></p>
-  </main>
-
-  <footer>
-    <p>&copy; 2026 CyberNews – a training project by RaRun71</p>
-    <p>All articles shown are placeholders for training purposes.</p>
-  </footer>
-
-</body>
-</html>
+{% endblock %}
