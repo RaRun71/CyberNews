@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Admin dashboard – CyberNews{% endblock %}
+
+{% block content %}
+    <h1>Admin dashboard</h1>
+    <p class="meta">Signed in as {{ session.username }} · {{ articles|length }} articles</p>
+
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Title</th>
+          <th scope="col">Category</th>
+          <th scope="col">Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for article in articles %}
+        <tr>
+          <td>{{ article.id }}</td>
+          <td><a href="{{ url_for('article', article_id=article.id) }}">{{ article.title }}</a></td>
+          <td>{{ article.category_label }}</td>
+          <td>{{ article.published_at }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+{% endblock %}

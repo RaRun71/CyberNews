@@ -17,6 +17,11 @@
         <li><a href="{{ url_for('index') }}">Home</a></li>
         <li><a href="{{ url_for('index') }}#categories">Categories</a></li>
         <li><a href="#">About </a></li>
+
+                {% if session.role == "admin" %}
+          <li><a href="{{ url_for('admin_dashboard') }}">Admin</a></li>
+        {% endif %}
+        
                 {% if session.username %}
           <li>
             <form action="{{ url_for('logout') }}" method="post" class="nav-form">

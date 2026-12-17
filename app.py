@@ -1,5 +1,6 @@
 import secrets
 import sqlite3
+from functools import wraps
 from pathlib import Path
 
 from flask import (Flask, abort, jsonify, redirect, render_template,
@@ -56,6 +57,26 @@ def check_csrf():
         if not expected_token or not secrets.compare_digest(sent_token, expected_token):
             abort(400)
 
+# ===== Access control =====
+def admin_required(view):
+    """Only let logged-in users with the role 'admin' through."""
+    @wraps(view)
+    def wrapped_view(*args, **kwargs):
+        if "user_id" not in session:
+            return redirect(url_for("login"))
+
+        # Check the role in the database on every request – not only in the session
+        connection = get_db()
+        user = connection.execute(
+            "SELECT role FROM users WHERE id = ?", (session["user_id"],)
+        ).fetchone()
+        connection.close()
+
+        if user is None or user["role"] != "admin":
+            abort(403)
+
+        return view(*args, **kwargs)
+    return wrapped_view
 
 # ===== Public pages =====
 @app.route("/")
@@ -145,6 +166,18 @@ def logout():
     session.clear()
     return redirect(url_for("index"))
 
+# ===== Admin area =====
+@app.route("/admin")
+@admin_required
+def admin_dashboard():
+    connection = get_db()
+    articles = connection.execute("""
+        SELECT id, title, category_label, published_at
+        FROM articles
+        ORDER BY published_at DESC
+    """).fetchall()
+    connection.close()
+    return render_template("admin.html", articles=articles)
 
 if __name__ == "__main__":
     app.run(debug=True)
