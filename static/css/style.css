@@ -469,3 +469,45 @@ main > aside h2 {
   content: "// ";
   color: var(--text-muted);
 }
+
+/* ===== 17. Login audit log ===== */
+.button-link + a {
+  margin-left: 1rem;
+}
+
+.audit-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.audit-stat {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.audit-stat strong {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+}
+
+.result {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.result-success { color: var(--accent); }
+.result-failure { color: #fbbf24; }
+.result-blocked { color: #f87171; }
+

@@ -9,7 +9,10 @@
 {% block content %}
     <h1>Admin dashboard</h1>
     <p class="meta">Signed in as {{ session.username }} · {{ articles|length }} articles</p>
-    <p><a href="{{ url_for('admin_new_article') }}" class="button-link">+ New article</a></p>
+     <p>
+      <a href="{{ url_for('admin_new_article') }}" class="button-link">+ New article</a>
+      <a href="{{ url_for('admin_logins') }}">Login audit log →</a>
+    </p>
 
     <table class="admin-table">
       <thead>

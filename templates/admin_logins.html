@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Login audit log – CyberNews{% endblock %}
+
+{% block content %}
+    <h1>Login audit log</h1>
+    <p class="meta">All times in UTC · showing the latest {{ attempts|length }} attempts</p>
+    <p><a href="{{ url_for('admin_dashboard') }}">← Back to admin dashboard</a></p>
+
+    <h2>Last 24 hours</h2>
+    <div class="audit-summary">
+      {% for row in summary %}
+        <div class="audit-stat">
+          <span class="result result-{{ row.result }}">{{ row.result }}</span>
+          <strong>{{ row.total }}</strong>
+        </div>
+      {% else %}
+        <p class="meta">No login attempts in the last 24 hours.</p>
+      {% endfor %}
+    </div>
+
+    {% if top_failures %}
+      <h2>Most failed attempts by username (24 h)</h2>
+      <ul>
+        {% for row in top_failures %}
+          <li><code>{{ row.username }}</code> – {{ row.total }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    <h2>Latest attempts</h2>
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th scope="col">Time (UTC)</th>
+          <th scope="col">Username</th>
+          <th scope="col">IP address</th>
+          <th scope="col">Result</th>
+          <th scope="col">User agent</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for attempt in attempts %}
+        <tr>
+          <td>{{ attempt.attempted_at }}</td>
+          <td><code>{{ attempt.username }}</code></td>
+          <td>{{ attempt.ip_address }}</td>
+          <td><span class="result result-{{ attempt.result }}">{{ attempt.result }}</span></td>
+          <td class="meta">{{ attempt.user_agent }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+{% endblock %}

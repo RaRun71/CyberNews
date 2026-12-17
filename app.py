@@ -58,6 +58,60 @@ def check_csrf():
         if not expected_token or not secrets.compare_digest(sent_token, expected_token):
             abort(400)
 
+# ===== Login audit log and brute-force protection =====
+MAX_FAILED_ATTEMPTS = 5
+LOCKOUT_MINUTES = 15
+
+
+def init_audit_table():
+    """Create the table for the login audit log (only if it does not exist yet)."""
+    connection = get_db()
+    connection.execute("""
+        CREATE TABLE IF NOT EXISTS login_attempts (
+            id            INTEGER PRIMARY KEY,
+            attempted_at  TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            username      TEXT NOT NULL,
+            ip_address    TEXT NOT NULL,
+            user_agent    TEXT,
+            result        TEXT NOT NULL CHECK (result IN ('success', 'failure', 'blocked'))
+        )
+    """)
+    connection.commit()
+    connection.close()
+
+
+init_audit_table()
+
+
+def log_login_attempt(username, result):
+    """Write one login attempt into the audit log."""
+    connection = get_db()
+    connection.execute("""
+        INSERT INTO login_attempts (username, ip_address, user_agent, result)
+        VALUES (?, ?, ?, ?)
+    """, (
+        username[:100],
+        request.remote_addr or "unknown",
+        request.headers.get("User-Agent", "")[:200],
+        result,
+    ))
+    connection.commit()
+    connection.close()
+
+
+def is_locked_out(username):
+    """True if this username had too many failed logins in the last minutes."""
+    connection = get_db()
+    failures = connection.execute("""
+        SELECT COUNT(*) FROM login_attempts
+        WHERE username = ?
+          AND result = 'failure'
+          AND attempted_at >= datetime('now', ?)
+    """, (username, f"-{LOCKOUT_MINUTES} minutes")).fetchone()[0]
+    connection.close()
+    return failures >= MAX_FAILED_ATTEMPTS
+
+
 # ===== Access control =====
 def admin_required(view):
     """Only let logged-in users with the role 'admin' through."""
@@ -140,27 +194,34 @@ def login():
         username = request.form.get("username", "").strip()
         password = request.form.get("password", "")
 
+        # 1. Too many failed attempts? Then do not even check the password.
+        if is_locked_out(username):
+            log_login_attempt(username, "blocked")
+            error = f"Too many failed attempts. Please wait {LOCKOUT_MINUTES} minutes and try again."
+            return render_template("login.html", error=error), 429
+
         connection = get_db()
         user = connection.execute(
             "SELECT * FROM users WHERE username = ?", (username,)
         ).fetchone()
         connection.close()
 
-        # Always check a hash, even if the user does not exist
+        # 2. Always check a hash, even if the user does not exist
         password_hash = user["password_hash"] if user else DUMMY_HASH
         password_ok = check_password_hash(password_hash, password)
 
         if user and password_ok:
+            log_login_attempt(username, "success")
             session.clear()                      # start a fresh session
             session["user_id"] = user["id"]
             session["username"] = user["username"]
             session["role"] = user["role"]
             return redirect(url_for("index"))
 
+        log_login_attempt(username, "failure")
         error = "Invalid username or password."
 
     return render_template("login.html", error=error)
-
 
 @app.route("/logout", methods=["POST"])
 def logout():
@@ -312,6 +373,37 @@ def admin_delete_article(article_id):
 
     flash("Article deleted.")
     return redirect(url_for("admin_dashboard"))
+
+# ===== Admin: login audit log =====
+@app.route("/admin/logins")
+@admin_required
+def admin_logins():
+    connection = get_db()
+    attempts = connection.execute("""
+        SELECT attempted_at, username, ip_address, user_agent, result
+        FROM login_attempts
+        ORDER BY id DESC
+        LIMIT 100
+    """).fetchall()
+    summary = connection.execute("""
+        SELECT result, COUNT(*) AS total
+        FROM login_attempts
+        WHERE attempted_at >= datetime('now', '-1 day')
+        GROUP BY result
+    """).fetchall()
+    top_failures = connection.execute("""
+        SELECT username, COUNT(*) AS total
+        FROM login_attempts
+        WHERE result != 'success'
+          AND attempted_at >= datetime('now', '-1 day')
+        GROUP BY username
+        ORDER BY total DESC
+        LIMIT 5
+    """).fetchall()
+    connection.close()
+
+    return render_template("admin_logins.html", attempts=attempts,
+                           summary=summary, top_failures=top_failures)
 
 # ===== Custom error pages =====
 @app.errorhandler(400)
