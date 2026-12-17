@@ -16,8 +16,17 @@
       <ul>
         <li><a href="{{ url_for('index') }}">Home</a></li>
         <li><a href="{{ url_for('index') }}#categories">Categories</a></li>
-        <li><a href="#">About</a></li>
-        <li><a href="#">Login</a></li>
+        <li><a href="#">About </a></li>
+                {% if session.username %}
+          <li>
+            <form action="{{ url_for('logout') }}" method="post" class="nav-form">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit">Logout ({{ session.username }})</button>
+            </form>
+          </li>
+        {% else %}
+          <li><a href="{{ url_for('login') }}">Login</a></li>
+        {% endif %}
       </ul>
     </nav>
 

@@ -295,3 +295,73 @@ main > aside h2 {
     font-size: 1.5rem;
   }
 }
+
+/* ===== 12. Forms (login, admin) ===== */
+.form-box {
+  max-width: 420px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.form-box h1 {
+  margin-top: 0;
+}
+
+.form-box label {
+  display: block;
+  margin: 1rem 0 0.35rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.form-box input,
+.form-box textarea,
+.form-box select {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font: inherit;
+}
+
+.form-box button[type="submit"] {
+  width: 100%;
+  margin-top: 1.5rem;
+  padding: 0.7rem;
+  background: var(--accent);
+  color: #04110a;
+  border: none;
+  border-radius: var(--radius);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.form-error {
+  padding: 0.75rem 1rem;
+  border: 1px solid #f87171;
+  border-radius: var(--radius);
+  color: #f87171;
+}
+
+/* Logout button in the navigation looks like a link */
+.nav-form {
+  margin: 0;
+}
+
+.nav-form button {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.nav-form button:hover {
+  color: var(--accent);
+}

@@ -1,12 +1,34 @@
+import secrets
 import sqlite3
 from pathlib import Path
 
-from flask import Flask, abort, jsonify, render_template
+from flask import (Flask, abort, jsonify, redirect, render_template,
+                   request, session, url_for)
+from werkzeug.security import check_password_hash, generate_password_hash
 
 BASE_DIR = Path(__file__).parent
 DB_PATH = BASE_DIR / "cybernews.db"
+INSTANCE_DIR = BASE_DIR / "instance"
+SECRET_KEY_FILE = INSTANCE_DIR / "secret_key"
+
+
+def load_secret_key():
+    """Read the secret key from a file that is NOT in Git (create it on first start)."""
+    INSTANCE_DIR.mkdir(exist_ok=True)
+    if not SECRET_KEY_FILE.exists():
+        SECRET_KEY_FILE.write_text(secrets.token_hex(32))
+    return SECRET_KEY_FILE.read_text().strip()
+
 
 app = Flask(__name__)
+app.config.update(
+    SECRET_KEY=load_secret_key(),
+    SESSION_COOKIE_HTTPONLY=True,     # JavaScript cannot read the session cookie
+    SESSION_COOKIE_SAMESITE="Lax",    # cookie is not sent with most cross-site requests
+)
+
+# Used so that a login with an unknown username takes as long as a wrong password
+DUMMY_HASH = generate_password_hash("dummy-password-for-timing")
 
 
 def get_db():
@@ -16,6 +38,26 @@ def get_db():
     return connection
 
 
+# ===== CSRF protection for all forms =====
+def get_csrf_token():
+    if "csrf_token" not in session:
+        session["csrf_token"] = secrets.token_hex(32)
+    return session["csrf_token"]
+
+
+app.jinja_env.globals["csrf_token"] = get_csrf_token
+
+
+@app.before_request
+def check_csrf():
+    if request.method == "POST":
+        sent_token = request.form.get("csrf_token", "")
+        expected_token = session.get("csrf_token", "")
+        if not expected_token or not secrets.compare_digest(sent_token, expected_token):
+            abort(400)
+
+
+# ===== Public pages =====
 @app.route("/")
 def index():
     connection = get_db()
@@ -65,6 +107,43 @@ def api_articles():
         })
 
     return jsonify(articles)
+
+
+# ===== Login and logout =====
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    error = None
+
+    if request.method == "POST":
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
+
+        connection = get_db()
+        user = connection.execute(
+            "SELECT * FROM users WHERE username = ?", (username,)
+        ).fetchone()
+        connection.close()
+
+        # Always check a hash, even if the user does not exist
+        password_hash = user["password_hash"] if user else DUMMY_HASH
+        password_ok = check_password_hash(password_hash, password)
+
+        if user and password_ok:
+            session.clear()                      # start a fresh session
+            session["user_id"] = user["id"]
+            session["username"] = user["username"]
+            session["role"] = user["role"]
+            return redirect(url_for("index"))
+
+        error = "Invalid username or password."
+
+    return render_template("login.html", error=error)
+
+
+@app.route("/logout", methods=["POST"])
+def logout():
+    session.clear()
+    return redirect(url_for("index"))
 
 
 if __name__ == "__main__":
