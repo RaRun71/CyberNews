@@ -1,9 +1,10 @@
 import secrets
 import sqlite3
+from datetime import date
 from functools import wraps
 from pathlib import Path
 
-from flask import (Flask, abort, jsonify, redirect, render_template,
+from flask import (Flask, abort, flash, jsonify, redirect, render_template,
                    request, session, url_for)
 from werkzeug.security import check_password_hash, generate_password_hash
 
@@ -178,6 +179,163 @@ def admin_dashboard():
     """).fetchall()
     connection.close()
     return render_template("admin.html", articles=articles)
+
+# ===== Article form: allowed categories and input validation =====
+CATEGORIES = {
+    "malware": "Malware",
+    "phishing": "Phishing",
+    "vulnerabilities": "Vulnerabilities",
+    "data-breaches": "Data Breaches",
+    "ransomware": "Ransomware",
+}
+
+
+def validate_article_form(form):
+    """Read the form fields and check them. Returns (data, errors)."""
+    data = {
+        "title": form.get("title", "").strip(),
+        "summary": form.get("summary", "").strip(),
+        "content": form.get("content", "").strip(),
+        "category": form.get("category", ""),
+        "source": form.get("source", "").strip(),
+        "published_at": form.get("published_at", ""),
+    }
+    errors = []
+
+    if not 5 <= len(data["title"]) <= 200:
+        errors.append("Title must be between 5 and 200 characters.")
+    if not 10 <= len(data["summary"]) <= 500:
+        errors.append("Summary must be between 10 and 500 characters.")
+    if len(data["content"]) > 10000:
+        errors.append("Content must not be longer than 10,000 characters.")
+    if data["category"] not in CATEGORIES:
+        errors.append("Please choose a valid category.")
+    if not 2 <= len(data["source"]) <= 100:
+        errors.append("Source must be between 2 and 100 characters.")
+    try:
+        date.fromisoformat(data["published_at"])
+    except ValueError:
+        errors.append("Please enter a valid date.")
+
+    return data, errors
+
+
+@app.route("/admin/articles/new", methods=["GET", "POST"])
+@admin_required
+def admin_new_article():
+    data = {"published_at": date.today().isoformat()}
+    errors = []
+
+    if request.method == "POST":
+        data, errors = validate_article_form(request.form)
+
+        if not errors:
+            connection = get_db()
+            connection.execute("""
+                INSERT INTO articles
+                    (title, summary, content, category, category_label, source, published_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+            """, (
+                data["title"],
+                data["summary"],
+                data["content"],
+                data["category"],
+                CATEGORIES[data["category"]],
+                data["source"],
+                data["published_at"],
+            ))
+            connection.commit()
+            connection.close()
+
+            flash("Article created.")
+            return redirect(url_for("admin_dashboard"))
+
+    return render_template("article_form.html", data=data, errors=errors,
+                           categories=CATEGORIES, form_title="New article")
+
+
+@app.route("/admin/articles/<int:article_id>/edit", methods=["GET", "POST"])
+@admin_required
+def admin_edit_article(article_id):
+    connection = get_db()
+    row = connection.execute(
+        "SELECT * FROM articles WHERE id = ?", (article_id,)
+    ).fetchone()
+
+    if row is None:
+        connection.close()
+        abort(404)
+
+    if request.method == "POST":
+        data, errors = validate_article_form(request.form)
+
+        if not errors:
+            connection.execute("""
+                UPDATE articles
+                SET title = ?, summary = ?, content = ?, category = ?,
+                    category_label = ?, source = ?, published_at = ?
+                WHERE id = ?
+            """, (
+                data["title"],
+                data["summary"],
+                data["content"],
+                data["category"],
+                CATEGORIES[data["category"]],
+                data["source"],
+                data["published_at"],
+                article_id,
+            ))
+            connection.commit()
+            connection.close()
+
+            flash("Article updated.")
+            return redirect(url_for("admin_dashboard"))
+    else:
+        data = dict(row)
+        errors = []
+
+    connection.close()
+    return render_template("article_form.html", data=data, errors=errors,
+                           categories=CATEGORIES, form_title="Edit article")
+
+
+@app.route("/admin/articles/<int:article_id>/delete", methods=["POST"])
+@admin_required
+def admin_delete_article(article_id):
+    connection = get_db()
+    cursor = connection.execute("DELETE FROM articles WHERE id = ?", (article_id,))
+    connection.commit()
+    connection.close()
+
+    if cursor.rowcount == 0:
+        abort(404)
+
+    flash("Article deleted.")
+    return redirect(url_for("admin_dashboard"))
+
+# ===== Custom error pages =====
+@app.errorhandler(400)
+def bad_request(error):
+    return render_template(
+        "error.html", code=400, title="Bad request",
+        message="The request could not be processed. Please reload the page and try again.",
+    ), 400
+
+
+@app.errorhandler(403)
+def forbidden(error):
+    return render_template(
+        "error.html", code=403, title="Access denied",
+        message="You do not have permission to view this page.",
+    ), 403
+
+
+@app.errorhandler(404)
+def not_found(error):
+    return render_template(
+        "error.html", code=404, title="Page not found",
+        message="The page you are looking for does not exist.",
+    ), 404
 
 if __name__ == "__main__":
     app.run(debug=True)

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}{{ form_title }} – CyberNews{% endblock %}
+
+{% block content %}
+    <section class="form-box form-wide" aria-labelledby="form-title">
+      <h1 id="form-title">{{ form_title }}</h1>
+
+      {% if errors %}
+        <div class="form-error" role="alert">
+          <ul>
+            {% for error in errors %}
+              <li>{{ error }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+      <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <label for="title">Title</label>
+        <input type="text" id="title" name="title" value="{{ data.title }}"
+               minlength="5" maxlength="200" required>
+
+        <label for="summary">Summary</label>
+        <textarea id="summary" name="summary" rows="3"
+                  minlength="10" maxlength="500" required>{{ data.summary }}</textarea>
+
+        <label for="content">Full text</label>
+        <textarea id="content" name="content" rows="10" maxlength="10000">{{ data.content }}</textarea>
+
+        <label for="category">Category</label>
+        <select id="category" name="category" required>
+          <option value="">– please choose –</option>
+          {% for value, label in categories.items() %}
+            <option value="{{ value }}" {% if data.category == value %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+
+        <label for="source">Source</label>
+        <input type="text" id="source" name="source" value="{{ data.source }}"
+               minlength="2" maxlength="100" required>
+
+        <label for="published_at">Date</label>
+        <input type="date" id="published_at" name="published_at" value="{{ data.published_at }}" required>
+
+        <button type="submit">Save article</button>
+      </form>
+
+      <p><a href="{{ url_for('admin_dashboard') }}">← Back to admin dashboard</a></p>
+    </section>
+{% endblock %}

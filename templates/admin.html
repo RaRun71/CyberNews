@@ -2,9 +2,14 @@
 
 {% block title %}Admin dashboard – CyberNews{% endblock %}
 
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/admin.js') }}" defer></script>
+{% endblock %}
+
 {% block content %}
     <h1>Admin dashboard</h1>
     <p class="meta">Signed in as {{ session.username }} · {{ articles|length }} articles</p>
+    <p><a href="{{ url_for('admin_new_article') }}" class="button-link">+ New article</a></p>
 
     <table class="admin-table">
       <thead>
@@ -13,6 +18,7 @@
           <th scope="col">Title</th>
           <th scope="col">Category</th>
           <th scope="col">Date</th>
+          <th scope="col">Actions</th>
         </tr>
       </thead>
       <tbody>
@@ -22,6 +28,17 @@
           <td><a href="{{ url_for('article', article_id=article.id) }}">{{ article.title }}</a></td>
           <td>{{ article.category_label }}</td>
           <td>{{ article.published_at }}</td>
+          <td>
+            <div class="actions">
+              <a href="{{ url_for('admin_edit_article', article_id=article.id) }}">Edit</a>
+              <form method="post"
+                    action="{{ url_for('admin_delete_article', article_id=article.id) }}"
+                    data-confirm="Delete article #{{ article.id }}? This cannot be undone.">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="danger-link">Delete</button>
+              </form>
+            </div>
+          </td>
         </tr>
         {% endfor %}
       </tbody>
